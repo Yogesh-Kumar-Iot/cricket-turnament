@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JCC Cricket Tournament 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Devanagari:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --transition-theme: background 0.35s, color 0.35s, border-color 0.35s; }
+[data-theme="dark"] {
+  --bg:#04060f; --surface:#0b1120; --card:#111827; --accent:#f59e0b; --accent2:#ef4444;
+  --accent3:#10b981; --text:#f1f5f9; --muted:#94a3b8; --border:rgba(245,158,11,0.2);
+  --border-plain:rgba(255,255,255,0.07); --nav-bg:rgba(4,6,15,0.96); --input-bg:#111827;
+  --hero-glow:rgba(245,158,11,0.07); --surface-alt:rgba(11,17,32,0.5);
+}
+[data-theme="light"] {
+  --bg:#f8f9fc; --surface:#eef0f5; --card:#ffffff; --accent:#d97706; --accent2:#dc2626;
+  --accent3:#059669; --text:#111827; --muted:#6b7280; --border:rgba(217,119,6,0.25);
+  --border-plain:rgba(0,0,0,0.08); --nav-bg:rgba(248,249,252,0.96); --input-bg:#f3f4f6;
+  --hero-glow:rgba(217,119,6,0.06); --surface-alt:rgba(238,240,245,0.8);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;width:100%;transition:var(--transition-theme);}
+[data-theme="dark"] body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4;}
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--transition-theme);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;color:var(--accent);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.logo span{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.menu{display:flex;gap:4px;}
+.menu a{padding:6px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:0.85rem;letter-spacing:1px;border-radius:4px;transition:all 0.25s;text-transform:uppercase;white-space:nowrap;}
+.menu a:hover{color:var(--accent);background:rgba(245,158,11,0.08);}
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;flex-shrink:0;}
+.theme-toggle:hover{border-color:var(--accent);transform:rotate(20deg);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;flex-shrink:0;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--accent);transition:all 0.35s ease;transform-origin:center;}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-overlay{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 20px;opacity:0;transform:translateY(-10px);transition:opacity 0.3s,transform 0.3s;}
+.mobile-overlay.open{display:flex;opacity:1;transform:translateY(0);}
+.mobile-overlay a{display:block;width:100%;max-width:280px;text-align:center;padding:14px 24px;text-decoration:none;color:var(--muted);font-weight:700;font-size:1.2rem;letter-spacing:3px;border-radius:10px;transition:all 0.2s;text-transform:uppercase;border:1px solid transparent;}
+.mobile-overlay a:hover,.mobile-overlay a:active{color:var(--accent);background:rgba(245,158,11,0.08);border-color:var(--border);}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 5% 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 60%,var(--hero-glow) 0%,transparent 70%);pointer-events:none;}
+.field-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.field-lines::before{content:'';position:absolute;width:600px;height:600px;border:1px solid rgba(245,158,11,0.08);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);animation:pulse-ring 4s ease-in-out infinite;}
+.field-lines::after{content:'';position:absolute;width:900px;height:900px;border:1px solid rgba(245,158,11,0.04);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);animation:pulse-ring 4s ease-in-out 1s infinite;}
+@keyframes pulse-ring{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1);}50%{opacity:0.4;transform:translate(-50%,-50%) scale(1.05);}}
+.hero-badge{display:inline-block;padding:6px 16px;border:1px solid var(--accent);border-radius:100px;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;animation:fadeDown 0.8s both;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,9vw,7rem);line-height:1;letter-spacing:4px;animation:fadeDown 0.8s 0.1s both;}
+.hero h1 .hi{color:var(--accent);}
+.hero-sub{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(0.95rem,2.5vw,1.4rem);color:var(--muted);margin-top:12px;animation:fadeDown 0.8s 0.2s both;}
+.hero-stats{display:flex;gap:28px;margin:36px 0 28px;animation:fadeDown 0.8s 0.3s both;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent);line-height:1;}
+.stat-label{font-size:0.72rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;background:var(--accent);color:#000;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;text-decoration:none;border-radius:6px;transition:all 0.3s;animation:fadeDown 0.8s 0.4s both;position:relative;overflow:hidden;}
+.hero-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);transform:translateX(-100%);transition:transform 0.4s;}
+.hero-btn:hover::before{transform:translateX(0);}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(245,158,11,0.35);}
+.tourney-start{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);border-radius:100px;color:var(--accent3);font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;animation:fadeDown 0.8s 0.5s both;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.section{padding:72px 5%;max-width:1200px;margin:0 auto;width:100%;}
+.section-bg{background:var(--surface-alt);}
+.sec-label{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,3.5rem);letter-spacing:3px;line-height:1;margin-bottom:28px;}
+.sec-divider{width:48px;height:3px;background:var(--accent);margin-bottom:32px;}
+.match-section{padding:0 5% 60px;max-width:900px;margin:0 auto;}
+.matches-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.match-tab{padding:8px 20px;border-radius:100px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.25s;}
+.match-tab.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.match-card{background:var(--card);border:1px solid rgba(245,158,11,0.35);border-radius:16px;padding:24px;text-align:center;position:relative;overflow:hidden;transition:var(--transition-theme);margin-bottom:0;}
+.match-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.match-card.completed-card::before{background:linear-gradient(90deg,var(--accent3),var(--accent));}
+.match-label{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.match-teams{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.match-team{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,4vw,2rem);letter-spacing:2px;color:var(--text);background:var(--surface);padding:10px 20px;border-radius:10px;border:1px solid var(--border);flex:1;min-width:100px;transition:var(--transition-theme);}
+.match-team.winner-team{border-color:var(--accent3);color:var(--accent3);}
+.vs-badge{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--accent);background:rgba(245,158,11,0.1);border:1px solid var(--border);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.match-info-row{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.match-info-pill{padding:4px 12px;background:var(--surface);border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted);letter-spacing:1px;}
+.match-info-pill.potm{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);color:var(--accent);}
+.match-info-pill.win{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);color:var(--accent3);}
+.matches-list{display:flex;flex-direction:column;gap:16px;}
+.no-match{background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:36px 24px;text-align:center;color:var(--muted);font-size:0.9rem;letter-spacing:1px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:1.05rem;margin-bottom:16px;}
+.about-text .hi-text{font-family:'Noto Sans Devanagari',sans-serif;}
+.about-img-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;text-align:center;transition:var(--transition-theme);}
+.about-icon{font-size:5rem;line-height:1;display:block;margin-bottom:12px;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.prize-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.prize-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 20px;text-align:center;position:relative;overflow:hidden;transition:all 0.35s;cursor:default;}
+.prize-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transition:transform 0.35s;}
+.prize-card:hover{transform:translateY(-8px);border-color:rgba(245,158,11,0.5);}
+.prize-card:hover::before{transform:scaleX(1);}
+.prize-card.silver::before{background:var(--muted);}
+.prize-card.entry::before{background:var(--accent3);}
+.prize-emoji{font-size:2.8rem;display:block;margin-bottom:12px;}
+.prize-title{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.prize-amount{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--accent);line-height:1.2;margin-top:8px;}
+.prize-card.silver .prize-amount{color:var(--muted);}
+.prize-card.entry .prize-amount{color:var(--accent3);}
+.rules-container{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.rules-col h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;color:var(--accent);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.rules-col ul{list-style:none;}
+.rules-col ul li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-plain);color:var(--muted);line-height:1.6;font-size:0.95rem;}
+.rules-col ul li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:2px;}
+.rules-col.hindi ul li{font-family:'Noto Sans Devanagari',sans-serif;}
+.register-wrap{max-width:600px;margin:0 auto;width:100%;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.form-group input{width:100%;padding:14px 16px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:1rem;transition:border-color 0.25s;outline:none;-webkit-appearance:none;}
+.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,0.1);}
+.form-group input.error{border-color:var(--accent2) !important;box-shadow:0 0 0 3px rgba(239,68,68,0.1) !important;}
+.field-error{color:var(--accent2);font-size:0.78rem;margin-top:5px;display:none;}
+.field-error.show{display:block;}
+.players-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.players-grid input{width:100%;padding:12px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.25s;-webkit-appearance:none;}
+.players-grid input:focus{border-color:var(--accent);}
+.players-label{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:20px 0 12px;}
+.submit-btn{width:100%;margin-top:24px;padding:18px;background:var(--accent);color:#000;border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;cursor:pointer;transition:all 0.3s;touch-action:manipulation;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,0.3);}
+.reg-popup-overlay{position:fixed;inset:0;background:rgba(4,6,15,0.88);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.35s;}
+.reg-popup-overlay.open{opacity:1;pointer-events:all;}
+.reg-popup-box{background:var(--card);border:1px solid rgba(16,185,129,0.5);border-radius:20px;padding:44px 36px;max-width:420px;width:100%;text-align:center;transform:scale(0.9) translateY(20px);transition:transform 0.35s;}
+.reg-popup-overlay.open .reg-popup-box{transform:scale(1) translateY(0);}
+.reg-popup-icon{font-size:3.5rem;display:block;margin-bottom:16px;animation:pop-bounce 0.5s ease;}
+@keyframes pop-bounce{0%{transform:scale(0);}70%{transform:scale(1.15);}100%{transform:scale(1);}}
+.reg-popup-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--accent3);margin-bottom:10px;}
+.reg-popup-team{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:2px;display:block;margin:8px 0;}
+.reg-popup-msg{color:var(--muted);font-size:1rem;line-height:1.7;}
+.reg-popup-sub{font-family:'Noto Sans Devanagari',sans-serif;color:var(--muted);font-size:0.9rem;margin-top:4px;}
+.reg-popup-close{margin-top:24px;width:100%;padding:13px;background:var(--accent3);color:#fff;border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;cursor:pointer;transition:opacity 0.25s;}
+.reg-popup-close:hover{opacity:0.85;}
+.contact-intro{max-width:640px;margin-bottom:28px;}
+.contact-intro p{color:var(--muted);line-height:1.8;font-size:1rem;margin-bottom:10px;}
+.contact-intro .hi-text{font-family:'Noto Sans Devanagari',sans-serif;}
+.contact-cards{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
+.contact-card{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;flex:1 1 160px;transition:all 0.25s;text-decoration:none;}
+.contact-card:hover{border-color:rgba(245,158,11,0.5);transform:translateY(-3px);}
+.contact-card .icon{font-size:1.3rem;flex-shrink:0;}
+.contact-card .num{font-size:1rem;font-weight:600;color:var(--text);}
+.contact-location{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:var(--transition-theme);}
+.location-header{display:flex;gap:14px;align-items:flex-start;padding:20px 22px 16px;}
+.loc-icon{font-size:1.8rem;flex-shrink:0;}
+.loc-title{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:1.1rem;color:var(--accent);margin-bottom:4px;}
+.loc-text{color:var(--muted);font-size:0.9rem;line-height:1.6;}
+.loc-text .hi-text{font-family:'Noto Sans Devanagari',sans-serif;}
+.map-embed-wrap{width:100%;height:260px;border-top:1px solid var(--border);}
+.map-embed-wrap iframe{width:100%;height:100%;border:0;display:block;}
+.map-open-btn{display:block;width:100%;padding:13px;background:rgba(245,158,11,0.08);border:none;border-top:1px solid var(--border);color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:2px;text-align:center;cursor:pointer;text-decoration:none;text-transform:uppercase;transition:all 0.25s;}
+.map-open-btn:hover{background:rgba(245,158,11,0.15);}
+.dev-section{border-top:1px solid var(--border);padding:52px 5%;text-align:center;background:var(--surface);transition:var(--transition-theme);}
+.dev-inner{max-width:480px;margin:0 auto;}
+.dev-label{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.dev-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#000;letter-spacing:2px;box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--border);}
+.dev-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:4px;color:var(--text);margin-bottom:4px;}
+.dev-role{color:var(--muted);font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;}
+.dev-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.dev-link{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border:1px solid var(--border);border-radius:100px;color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:1px;transition:all 0.25s;background:var(--card);}
+.dev-link:hover{transform:translateY(-2px);}
+.dev-link.insta:hover{color:#e1306c;border-color:#e1306c;}
+.dev-link.linkedin:hover{color:#0a66c2;border-color:#0a66c2;}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:22px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;transition:var(--transition-theme);}
+footer p{color:var(--muted);font-size:0.85rem;}
+.admin-link{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:1px solid var(--border);border-radius:6px;color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;transition:all 0.25s;}
+.admin-link:hover{color:var(--accent);border-color:var(--accent);}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.modal-overlay{position:fixed;inset:0;background:rgba(4,6,15,0.92);backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:20px;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:44px 36px;width:100%;max-width:380px;text-align:center;transform:translateY(20px);transition:transform 0.3s;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-box h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--accent);margin-bottom:8px;}
+.modal-box p{color:var(--muted);font-size:0.9rem;margin-bottom:24px;}
+.modal-input{width:100%;padding:13px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;margin-bottom:12px;transition:border-color 0.25s;-webkit-appearance:none;}
+.modal-input:focus{border-color:var(--accent);}
+.modal-btn{width:100%;padding:14px;background:var(--accent);color:#000;border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;cursor:pointer;margin-top:8px;transition:all 0.25s;}
+.modal-btn:hover{opacity:0.88;}
+.modal-err{color:var(--accent2);font-size:0.85rem;margin-top:8px;display:none;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;}
+@media(max-width:768px){
+  .menu{display:none !important;}
+  .hamburger{display:flex;}
+  .about-grid{grid-template-columns:1fr;}
+  .prize-wrap{grid-template-columns:1fr;gap:12px;}
+  .rules-container{grid-template-columns:1fr;gap:20px;}
+  .players-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+  .contact-cards{flex-direction:column;}
+  footer{flex-direction:column;text-align:center;}
+  .modal-box{padding:32px 20px;}
+  .match-teams{flex-direction:column;gap:10px;}
+  .match-team{min-width:unset;width:100%;}
+  .vs-badge{margin:4px auto;}
+  .map-embed-wrap{height:200px;}
+  .section{padding:52px 4%;}
+  .reg-popup-box{padding:32px 22px;}
+  .dev-links{flex-direction:column;align-items:center;}
+  .location-header{flex-direction:column;gap:8px;}
+}
+@media(max-width:480px){
+  .section{padding:44px 4%;}
+  .hero{padding:80px 4% 50px;}
+  nav{padding:0 4%;}
+  .prize-card{padding:24px 14px;}
+  .matches-tabs{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <h2>&#x1F510; ADMIN ACCESS</h2>
+    <p>Admin credentials required</p>
+    <input class="modal-input" type="text" id="modalUser" placeholder="Username" autocomplete="off"/>
+    <input class="modal-input" type="password" id="modalPass" placeholder="Password"/>
+    <div class="modal-err" id="modalErr">&#x274C; Invalid credentials. Try again.</div>
+    <button class="modal-btn" onclick="attemptLogin()">LOGIN &#x2192;</button>
+  </div>
+</div>
+
+<div class="reg-popup-overlay" id="regPopup">
+  <div class="reg-popup-box">
+    <span class="reg-popup-icon">&#x1F3CF;</span>
+    <div class="reg-popup-title">Registration Successful!</div>
+    <div class="reg-popup-msg">Team <span class="reg-popup-team" id="popupTeamName"></span> registered!</div>
+    <div class="reg-popup-sub">&#x1F91D; &#x939;&#x92E; &#x91C;&#x932;&#x94D;&#x926; &#x939;&#x940; &#x906;&#x92A;&#x938;&#x947; &#x938;&#x902;&#x92A;&#x930;&#x94D;&#x915; &#x915;&#x930;&#x947;&#x902;&#x917;&#x947;&#x964; &#x927;&#x928;&#x94D;&#x92F;&#x935;&#x93E;&#x926;!</div>
+    <div class="reg-popup-sub" style="font-family:'Rajdhani',sans-serif;margin-top:6px">We will contact you shortly. Thank you!</div>
+    <button class="reg-popup-close" onclick="closeRegPopup()">&#x2713; DONE</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">&#x1F3CF; <span>JCC</span></div>
+  <div class="menu" id="desktopMenu">
+    <a href="#about">About</a>
+    <a href="#prize">Prize</a>
+    <a href="#rules">Rules</a>
+    <a href="#matches">Matches</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">&#x2600;&#xFE0F;</button>
+    <button class="hamburger" id="ham" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <a href="#about" onclick="closeNav()">&#x1F3CF; About</a>
+  <a href="#prize" onclick="closeNav()">&#x1F3C6; Prize</a>
+  <a href="#rules" onclick="closeNav()">&#x1F4CB; Rules</a>
+  <a href="#matches" onclick="closeNav()">&#x26A1; Matches</a>
+  <a href="#register" onclick="closeNav()">&#x270D;&#xFE0F; Register</a>
+  <a href="#contact" onclick="closeNav()">&#x1F4DE; Contact</a>
+</div>
+
+<section class="hero">
+  <div class="field-lines"></div>
+  <div class="hero-badge">Season 2026 &bull; Night Tournament</div>
+  <h1><span class="hi">JCC</span> Cricket<br>Tournament</h1>
+  <p class="hero-sub">&#x91C;&#x928;&#x924;&#x93E; &#x915;&#x94D;&#x930;&#x93F;&#x915;&#x947;&#x91F; &#x915;&#x92A; &#x928;&#x93E;&#x908;&#x91F; &#x91F;&#x942;&#x930;&#x94D;&#x928;&#x93E;&#x92E;&#x947;&#x902;&#x91F;</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val">&#x20B9;51K</div><div class="stat-label">First Prize</div></div>
+    <div class="stat"><div class="stat-val">10</div><div class="stat-label">Overs</div></div>
+    <div class="stat"><div class="stat-val">11</div><div class="stat-label">Players</div></div>
+  </div>
+  <a href="#register" class="hero-btn">REGISTER NOW &#x2192;</a>
+  <div class="tourney-start">&#x1F5D3; Tournament Starts: 3 April 2026</div>
+</section>
+
+<div id="matches">
+<div class="match-section reveal">
+  <div class="sec-label" style="text-align:center">&bull; Matches</div>
+  <div class="sec-title" style="text-align:center;margin-bottom:16px">MATCHES</div>
+  <div class="matches-tabs">
+    <button class="match-tab active" onclick="switchMatchTab('upcoming',this)">&#x26A1; Upcoming</button>
+    <button class="match-tab" onclick="switchMatchTab('completed',this)">&#x2705; Completed</button>
+  </div>
+  <div id="upcomingMatches"></div>
+  <div id="completedMatches" style="display:none"></div>
+</div>
+</div>
+
+<div id="about">
+<div class="section reveal">
+  <div class="sec-label">&bull; About</div>
+  <div class="sec-title">About Tournament</div>
+  <div class="sec-divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="hi-text">&#x92F;&#x939; &#x90F;&#x915; &#x917;&#x94D;&#x930;&#x93E;&#x92E;&#x940;&#x923; &#x938;&#x94D;&#x924;&#x930; &#x915;&#x940; &#x915;&#x94D;&#x930;&#x93F;&#x915;&#x947;&#x91F; &#x92A;&#x94D;&#x930;&#x924;&#x93F;&#x92F;&#x94B;&#x917;&#x93F;&#x924;&#x93E; &#x939;&#x948; &#x91C;&#x93F;&#x938;&#x915;&#x93E; &#x909;&#x926;&#x94D;&#x926;&#x947;&#x936;&#x94D;&#x92F; &#x917;&#x93E;&#x902;&#x935;&#x94B;&#x902; &#x92E;&#x947;&#x902; &#x915;&#x94D;&#x930;&#x93F;&#x915;&#x947;&#x91F; &#x915;&#x94B; &#x92C;&#x922;&#x93C;&#x93E;&#x935;&#x93E; &#x926;&#x947;&#x928;&#x93E; &#x939;&#x948;&#x964; &#x907;&#x938; &#x91F;&#x942;&#x930;&#x94D;&#x928;&#x93E;&#x92E;&#x947;&#x902;&#x91F; &#x92E;&#x947;&#x902; &#x917;&#x93E;&#x901;&#x935; &#x915;&#x947; &#x909;&#x92D;&#x930;&#x924;&#x947; &#x939;&#x941;&#x90F; &#x915;&#x94D;&#x930;&#x93F;&#x915;&#x947;&#x91F; &#x916;&#x93F;&#x932;&#x93E;&#x921;&#x93C;&#x93F;&#x92F;&#x94B;&#x902; &#x915;&#x94B; &#x90F;&#x915; &#x92C;&#x947;&#x939;&#x924;&#x930;&#x940;&#x928; &#x92E;&#x902;&#x91A; &#x92E;&#x93F;&#x932;&#x947;&#x917;&#x93E;&#x964;</p>
+      <p>This is a village level cricket tournament organised to promote cricket talent. Emerging players from rural areas get a platform to showcase their skills in a professional night tournament setting.</p>
+    </div>
+    <div class="about-img-box">
+      <span class="about-icon">&#x1F3CF;</span>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;color:var(--accent)">JCC TOURNAMENT</div>
+      <div style="color:var(--muted);font-size:0.9rem;margin-top:8px">NIGHT CRICKET &bull; VILLAGE LEVEL</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="prize" class="section-bg">
+<div class="section reveal">
+  <div class="sec-label">&bull; Prize</div>
+  <div class="sec-title">&#x92A;&#x941;&#x930;&#x938;&#x94D;&#x915;&#x93E;&#x930; / Prize</div>
+  <div class="sec-divider"></div>
+  <div class="prize-wrap">
+    <div class="prize-card gold"><span class="prize-emoji">&#x1F947;</span><div class="prize-title">First Prize</div><div class="prize-amount">&#x20B9;51,000</div></div>
+    <div class="prize-card silver"><span class="prize-emoji">&#x1F948;</span><div class="prize-title">Second Prize</div><div class="prize-amount">&#x20B9;21,000</div></div>
+    <div class="prize-card entry"><span class="prize-emoji">&#x1F39F;&#xFE0F;</span><div class="prize-title">Entry Fee</div><div class="prize-amount">&#x20B9;2,100</div></div>
+  </div>
+</div>
+</div>
+
+<div id="rules">
+<div class="section reveal">
+  <div class="sec-label">&bull; Rules</div>
+  <div class="sec-title">&#x928;&#x93F;&#x92F;&#x92E; / Rules</div>
+  <div class="sec-divider"></div>
+  <div class="rules-container">
+    <div class="rules-col hindi"><h3>&#x939;&#x93F;&#x902;&#x926;&#x940; &#x928;&#x93F;&#x92F;&#x92E;</h3><ul id="rulesHi"></ul></div>
+    <div class="rules-col"><h3>English Rules</h3><ul id="rulesEn"></ul></div>
+  </div>
+</div>
+</div>
+
+<div id="register" class="section-bg">
+<div class="section reveal">
+  <div class="sec-label">&bull; Registration</div>
+  <div class="sec-title">Team Registration</div>
+  <div class="sec-divider"></div>
+  <div class="register-wrap">
+    <div class="form-group">
+      <label>Team Name / &#x91F;&#x940;&#x92E; &#x915;&#x93E; &#x928;&#x93E;&#x92E;</label>
+      <input type="text" id="team" placeholder="Enter your team name">
+    </div>
+    <div class="form-group">
+      <label>Captain Name / &#x915;&#x92A;&#x94D;&#x924;&#x93E;&#x928; &#x915;&#x93E; &#x928;&#x93E;&#x92E;</label>
+      <input type="text" id="captain" placeholder="Captain's full name">
+    </div>
+    <div class="form-group">
+      <label>Village / &#x917;&#x93E;&#x901;&#x935;</label>
+      <input type="text" id="village" placeholder="Village name">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number / &#x92E;&#x94B;&#x92C;&#x93E;&#x907;&#x932; &#x928;&#x902;&#x92C;&#x930;</label>
+      <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric">
+      <div class="field-error" id="mobileError">&#x26A0;&#xFE0F; Valid 10-digit Indian mobile number required (starts with 6-9)</div>
+    </div>
+    <div class="players-label">Players (11) / &#x916;&#x93F;&#x932;&#x93E;&#x921;&#x93C;&#x940;</div>
+    <div class="players-grid" id="playersGrid">
+      <input type="text" placeholder="Player 1"><input type="text" placeholder="Player 2">
+      <input type="text" placeholder="Player 3"><input type="text" placeholder="Player 4">
+      <input type="text" placeholder="Player 5"><input type="text" placeholder="Player 6">
+      <input type="text" placeholder="Player 7"><input type="text" placeholder="Player 8">
+      <input type="text" placeholder="Player 9"><input type="text" placeholder="Player 10">
+      <input type="text" placeholder="Player 11">
+    </div>
+    <button class="submit-btn" onclick="submitTeam()">REGISTER TEAM &#x2192;</button>
+  </div>
+</div>
+</div>
+
+<div id="contact">
+<div class="section reveal">
+  <div class="sec-label">&bull; Contact</div>
+  <div class="sec-title">Contact Us</div>
+  <div class="sec-divider"></div>
+  <div class="contact-intro">
+    <p class="hi-text">&#x905;&#x917;&#x930; &#x906;&#x92A;&#x915;&#x94B; &#x907;&#x938; &#x91F;&#x942;&#x930;&#x94D;&#x928;&#x93E;&#x92E;&#x947;&#x902;&#x91F; &#x92F;&#x93E; &#x92D;&#x93E;&#x917;&#x940;&#x926;&#x93E;&#x930;&#x940; &#x938;&#x947; &#x938;&#x902;&#x92C;&#x902;&#x927;&#x93F;&#x924; &#x915;&#x94B;&#x908; &#x92D;&#x940; &#x91C;&#x93E;&#x928;&#x915;&#x93E;&#x930;&#x940; &#x91A;&#x93E;&#x939;&#x93F;&#x90F;, &#x924;&#x94B; &#x928;&#x940;&#x91A;&#x947; &#x926;&#x93F;&#x90F; &#x917;&#x90F; &#x915;&#x93F;&#x938;&#x940; &#x92D;&#x940; &#x928;&#x902;&#x92C;&#x930; &#x92A;&#x930; &#x938;&#x902;&#x92A;&#x930;&#x94D;&#x915; &#x915;&#x930; &#x938;&#x915;&#x924;&#x947; &#x939;&#x948;&#x902;&#x964;</p>
+    <p>For any query related to this tournament and participation, contact us on any number below.</p>
+  </div>
+  <div class="contact-cards">
+    <a class="contact-card" href="tel:6264690742"><span class="icon">&#x1F4DE;</span><span class="num">6264690742</span></a>
+    <a class="contact-card" href="tel:9009000000"><span class="icon">&#x1F4DE;</span><span class="num">9009000000</span></a>
+    <a class="contact-card" href="tel:9999999999"><span class="icon">&#x1F4DE;</span><span class="num">9999999999</span></a>
+    <a class="contact-card" href="tel:8888888888"><span class="icon">&#x1F4DE;</span><span class="num">8888888888</span></a>
+  </div>
+  <div class="contact-location">
+    <div class="location-header">
+      <div class="loc-icon">&#x1F4CD;</div>
+      <div>
+        <div class="loc-title">Tournament Venue / &#x938;&#x94D;&#x925;&#x93E;&#x928;</div>
+        <div class="loc-text">
+          <span class="hi-text">डोडी जोड़ पेट्रोल पंप के पास, फंदा से तुमड़ा रोड, ग्राम पंचायत डोडी रातिखेड़ा</span><br>
+          Near Dodi Junction Petrol Pump, Fanda to Tumda Road, Gram Panchayat Dodi Ratikheda
+        </div>
+      </div>
+    </div>
+    <div class="map-embed-wrap">
+      <iframe src="https://maps.google.com/maps?q=23.278198,77.185516&z=15&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <a href="https://maps.google.com/?q=23.278198,77.185516" target="_blank" class="map-open-btn">&#x1F4CD; Open in Google Maps &#x2192;</a>
+  </div>
+</div>
+</div>
+
+<div class="dev-section">
+  <div class="dev-inner">
+    <div class="dev-label">Website Developed By</div>
+    <div class="dev-avatar">YM</div>
+    <div class="dev-name">Yogesh Mewada</div>
+    <div class="dev-role">Web Developer &amp; Designer</div>
+    <div class="dev-links">
+      <a class="dev-link insta" href="https://www.instagram.com/yogesh_rajput435?igsh=MTkydG93Nm80Y2Y1aA==" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @yogesh_rajput435
+      </a>
+      <a class="dev-link linkedin" href="#" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 JCC Tournament. Designed by Yogesh Mewada.</p>
+  <a href="#" class="admin-link" onclick="openAdminModal(event)">&#x1F510; Admin Panel</a>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const firebaseConfig={apiKey:"AIzaSyDwX1qDWiSXHkJxCotlu4_vuDfh7pR2r9I",authDomain:"cricket-d0c71.firebaseapp.com",databaseURL:"https://cricket-d0c71-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"cricket-d0c71",storageBucket:"cricket-d0c71.firebasestorage.app",messagingSenderId:"346776556712",appId:"1:346776556712:web:32ad1a9d517e5c8e8fde9d"};
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const savedTheme=localStorage.getItem('jcc-theme')||'dark';
+document.documentElement.setAttribute('data-theme',savedTheme);
+updateThemeIcon(savedTheme);
+window.toggleTheme=function(){const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('jcc-theme',next);updateThemeIcon(next);};
+function updateThemeIcon(t){const b=document.getElementById('themeToggle');if(b)b.textContent=t==='dark'?'\u2600\uFE0F':'\uD83C\uDF19';}
+onValue(ref(db,'rules'),snap=>{const data=snap.val()||{};const hi=[],en=[];Object.values(data).forEach(r=>{if(r.lang==='hi')hi.push(r.text);else en.push(r.text);});if(!hi.length)hi.push('\u092F\u0939 \u092A\u094D\u0930\u0924\u093F\u092F\u094B\u0917\u093F\u0924\u093E \u0917\u094D\u0930\u093E\u092E\u0940\u0923 \u0938\u094D\u0924\u0930 \u092A\u0930 \u0916\u0947\u0932\u0940 \u091C\u093E\u090F\u0917\u0940','\u0905\u0902\u092A\u093E\u092F\u0930 \u0935 \u0915\u092E\u0947\u091F\u0940 \u0915\u093E \u0928\u093F\u0930\u094D\u0923\u092F \u0905\u0902\u0924\u093F\u092E \u0939\u094B\u0917\u093E','\u092E\u0948\u091A 10-10 \u0913\u0935\u0930 \u0915\u093E \u0939\u094B\u0917\u093E','\u092B\u093E\u0907\u0928\u0932 \u092E\u0948\u091A 16 \u0913\u0935\u0930 \u0915\u093E \u0939\u094B\u0917\u093E','\u0938\u092D\u0940 \u0916\u093F\u0932\u093E\u0921\u093C\u093F\u092F\u094B\u0902 \u0915\u094B \u0906\u0927\u093E\u0930 \u0915\u093E\u0930\u094D\u0921 \u0938\u093E\u0925 \u0932\u093E\u0928\u093E \u0905\u0928\u093F\u0935\u093E\u0930\u094D\u092F \u0939\u0948');if(!en.length)en.push('Tournament will be played at village level','Umpire and committee decision is final','Match will be of 10 overs','Final match will be 16 overs','All players must carry ID proof');document.getElementById('rulesHi').innerHTML=hi.map(t=>`<li>${t}</li>`).join('');document.getElementById('rulesEn').innerHTML=en.map(t=>`<li>${t}</li>`).join('');});
+onValue(ref(db,'matches'),snap=>{const data=snap.val()||{};const c=document.getElementById('upcomingMatches');const ms=Object.values(data);if(!ms.length){c.innerHTML='<div class="no-match">\uD83C\uDFCF No matches scheduled yet. Check back soon!</div>';return;}c.innerHTML=`<div class="matches-list">${ms.map((m,i)=>`<div class="match-card"><div class="match-label">\u26A1 MATCH ${i+1} \u2014 UPCOMING</div><div class="match-teams"><div class="match-team">${m.team1||'\u2014'}</div><div class="vs-badge">VS</div><div class="match-team">${m.team2||'\u2014'}</div></div>${m.date||m.time?`<div class="match-info-row">${m.date?`<span class="match-info-pill">\uD83D\uDCC5 ${m.date}</span>`:''} ${m.time?`<span class="match-info-pill">\uD83D\uDD50 ${m.time}</span>`:''}</div>`:''}</div>`).join('')}</div>`;});
+onValue(ref(db,'completed_matches'),snap=>{const data=snap.val()||{};const c=document.getElementById('completedMatches');const ms=Object.values(data);if(!ms.length){c.innerHTML='<div class="no-match">\uD83C\uDFC6 No completed matches yet.</div>';return;}c.innerHTML=`<div class="matches-list">${ms.map((m,i)=>`<div class="match-card completed-card"><div class="match-label" style="color:var(--accent3)">\u2705 MATCH ${i+1} \u2014 COMPLETED${m.date?' \u2022 '+m.date:''}</div><div class="match-teams"><div class="match-team ${m.winner===m.team1?'winner-team':''}">${m.team1||'\u2014'}${m.winner===m.team1?' \uD83C\uDFC6':''}</div><div class="vs-badge" style="color:var(--accent3)">VS</div><div class="match-team ${m.winner===m.team2?'winner-team':''}">${m.team2||'\u2014'}${m.winner===m.team2?' \uD83C\uDFC6':''}</div></div><div class="match-info-row">${m.winner?`<span class="match-info-pill win">\uD83C\uDFC6 Winner: ${m.winner}</span>`:''} ${m.potm?`<span class="match-info-pill potm">\u2B50 POTM: ${m.potm}</span>`:''}</div></div>`).join('')}</div>`;});
+window.switchMatchTab=function(tab,btn){document.querySelectorAll('.match-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('upcomingMatches').style.display=tab==='upcoming'?'block':'none';document.getElementById('completedMatches').style.display=tab==='completed'?'block':'none';};
+function validateMobile(n){return /^[6-9]\d{9}$/.test(n.trim());}
+window.submitTeam=function(){const team=document.getElementById('team').value.trim();const captain=document.getElementById('captain').value.trim();const village=document.getElementById('village').value.trim();const mobile=document.getElementById('mobile').value.trim();const mErr=document.getElementById('mobileError');const mInput=document.getElementById('mobile');if(!team||!captain||!village||!mobile){alert('\u0915\u0943\u092A\u092F\u093E \u0938\u092D\u0940 \u091C\u0930\u0942\u0930\u0940 fields \u092D\u0930\u0947\u0902\nPlease fill all required fields');return;}if(!validateMobile(mobile)){mInput.classList.add('error');mErr.classList.add('show');mInput.scrollIntoView({behavior:'smooth',block:'center'});return;}mInput.classList.remove('error');mErr.classList.remove('show');const players=[...document.querySelectorAll('#playersGrid input')].map(i=>i.value.trim()).filter(Boolean);push(ref(db,'teams'),{team,captain,village,mobile,players,timestamp:Date.now()}).then(()=>{document.getElementById('popupTeamName').textContent=team;document.getElementById('regPopup').classList.add('open');document.getElementById('team').value='';document.getElementById('captain').value='';document.getElementById('village').value='';document.getElementById('mobile').value='';document.querySelectorAll('#playersGrid input').forEach(i=>i.value='');}).catch(()=>alert('Error submitting. Please try again.'));};
+window.closeRegPopup=function(){document.getElementById('regPopup').classList.remove('open');};
+document.getElementById('mobile').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,10);if(this.value.length===10){const v=validateMobile(this.value);this.classList.toggle('error',!v);document.getElementById('mobileError').classList.toggle('show',!v);}else{this.classList.remove('error');document.getElementById('mobileError').classList.remove('show');}});
+window.openAdminModal=function(e){e.preventDefault();document.getElementById('adminModal').classList.add('open');};
+window.closeModal=function(){document.getElementById('adminModal').classList.remove('open');};
+window.attemptLogin=function(){const u=document.getElementById('modalUser').value;const p=document.getElementById('modalPass').value;if(u==='admin'&&p==='jcc2025'){window.location.href='admin.html?auth=ok';}else{document.getElementById('modalErr').style.display='block';}};
+document.getElementById('modalPass').addEventListener('keydown',e=>{if(e.key==='Enter')window.attemptLogin();});
+window.toggleNav=function(){const ov=document.getElementById('mobileOverlay');const ham=document.getElementById('ham');const isOpen=ov.classList.toggle('open');ham.classList.toggle('active',isOpen);document.body.style.overflow=isOpen?'hidden':'';};
+window.closeNav=function(){document.getElementById('mobileOverlay').classList.remove('open');document.getElementById('ham').classList.remove('active');document.body.style.overflow='';};
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
